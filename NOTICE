@@ -1,0 +1,7 @@
+DAIS — Data Anonymisation and Identity Sanitisation
+Copyright 2026 AGOMUC PROGRAM
+Apache License 2.0. See LICENSE.
+
+This source distribution excludes model weights, OCR data, Python wheels and runtime binaries.
+The application uses geographical data from GeoNames (https://www.geonames.org/),
+licensed under Creative Commons Attribution. DAIS uses the India subset to check place names.

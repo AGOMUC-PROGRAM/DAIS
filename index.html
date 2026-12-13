@@ -1,0 +1,2650 @@
+<!doctype html>
+<html lang="en" translate="no">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width, initial-scale=1"
+  />
+  <link rel="icon" type="image/svg+xml" href="/DAIS-icon.svg" />
+  <title>DAIS Mark 1 — Data Anonymisation and Identity Sanitisation by AGOMUC PROGRAM</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    [hidden] {
+      display: none !important;
+    }
+    :root {
+      --ink: #20253e;
+      --muted: #657088;
+      --line: #dfe3ee;
+      --accent: #5c50d9;
+      --nav: #1a1c39;
+      accent-color: var(--accent);
+    }
+    body {
+      margin: 0;
+      background: #f5f6fb;
+      color: var(--ink);
+      font:
+        14px/1.5 Inter,
+        system-ui,
+        sans-serif;
+      display: grid;
+      grid-template-columns: 235px minmax(0, 1fr);
+    }
+    aside {
+      position: sticky;
+      top: 0;
+      height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      background: var(--nav);
+      color: white;
+      padding: 26px 16px 16px;
+      overflow: auto;
+    }
+    .brand,
+    .flex,
+    .line,
+    button,
+    .modelName,
+    header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .line,
+    header {
+      justify-content: space-between;
+    }
+    .line,
+    .flex {
+      flex-wrap: wrap;
+    }
+    .brand {
+      padding: 0 8px 29px;
+      border-bottom: 1px solid #ffffff19;
+      gap: 12px;
+    }
+    .arrow {
+      display: grid;
+      place-items: center;
+      background: linear-gradient(145deg, #978bff, #6053dd);
+      color: white;
+      width: 44px;
+      height: 44px;
+      border-radius: 13px;
+    }
+    .brand { flex-wrap: wrap; gap: 5px 8px; }
+    .wordmark {
+      overflow: hidden;
+      width: 118px;
+      aspect-ratio: 1170 / 360;
+      flex-shrink: 0;
+    }
+    .wordmark img {
+      display: block;
+      width: 184.872%;
+      transform: translate(-23.1%, -25.4%);
+    }
+    .brand small { flex-basis: 100%; }
+    @media (max-width: 380px) {
+      .wordmark { width: 94px; }
+      .brand .edition { font-size: 9px; padding: 3px; }
+    }
+    .edition {
+      display: inline-block;
+      vertical-align: middle;
+      margin: -4px 0 0 -3px;
+      padding: 4px 6px;
+      background: #ffffff16;
+      border-radius: 5px;
+      font-size: 10px;
+      letter-spacing: .7px;
+      text-transform: uppercase;
+      color: #dad7ff;
+    }
+    .origin {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      color: #384164;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .origin::before {
+      content: "";
+      width: 14px;
+      height: 10px;
+      border-top: 3px solid #d97523;
+      border-bottom: 3px solid #19845c;
+      box-sizing: border-box;
+    }
+    #publisher {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 5px 14px;
+      margin: 0 0 18px;
+      padding-bottom: 13px;
+      border-bottom: 1px solid var(--line);
+    }
+    #recognition {
+      background: #eeecff;
+      color: #453aab;
+      border: 0;
+      border-radius: 6px;
+      min-height: 26px;
+      padding: 5px 9px;
+      font-size: 12px;
+      text-align: left;
+      white-space: normal;
+    }
+    #recognition:hover { background: #e0dcff; }
+    #about p { margin: 12px 0; }
+    #about a { color: #453aab; text-underline-offset: 3px; }
+    #about .publisher-card {
+      padding: 14px;
+      margin: 16px 0;
+      border-radius: 10px;
+      background: #f4f5fb;
+      line-height: 1.5;
+    }
+    .brand small,
+    nav small {
+      display: block;
+      color: #b2b5d5;
+      font-size: 10px;
+      letter-spacing: 0.65px;
+      margin-top: 3px;
+    }
+    nav small {
+      font-size: 10.5px;
+      letter-spacing: 1.5px;
+      font-weight: 650;
+      margin: 30px 12px 11px;
+      color: #9298be;
+    }
+    button,
+    input,
+    textarea,
+    select {
+      font: inherit;
+      color: inherit;
+      border-radius: 7px;
+      background: white;
+      border: 1px solid #d5dbea;
+      padding: 9px 13px;
+      min-width: 0;
+      max-width: 100%;
+    }
+    button,
+    select {
+      cursor: pointer;
+    }
+    button {
+      display: inline-flex;
+      justify-content: center;
+      gap: 8px;
+      min-height: 38px;
+      line-height: 1.25;
+      font-weight: 550;
+      transition:
+        background 0.14s,
+        border-color 0.14s;
+    }
+    button:hover:not(:disabled) {
+      background: #f2f1ff;
+      border-color: #ada7ed;
+      color: #4336b3;
+    }
+    button:disabled {
+      cursor: default;
+      opacity: 0.52;
+    }
+    :focus-visible {
+      outline: 3px solid #9b93fa;
+      outline-offset: 2px;
+    }
+    .primary,
+    #start {
+      background: var(--accent);
+      border-color: transparent;
+      color: white;
+    }
+    .primary:hover:not(:disabled),
+    #start:hover {
+      background: #4a3fbd;
+      color: white;
+    }
+    i[data-icon] {
+      display: inline-flex;
+      flex: none;
+    }
+    svg {
+      width: 18px;
+      height: 18px;
+    }
+    nav button,
+    #shutdown {
+      width: 100%;
+      justify-content: flex-start;
+      color: #c9cce3;
+      background: none;
+      border: 0;
+      padding: 13px 14px;
+      gap: 12px;
+      margin: 2px 0;
+    }
+    aside button:hover:not(:disabled) {
+      background: #ffffff14;
+      color: white;
+    }
+    nav button[aria-current] {
+      color: white;
+      background: #5449c5;
+    }
+    nav span:not(:empty) {
+      margin-left: auto;
+      border-radius: 5px;
+      padding: 2px 7px;
+      font-size: 12px;
+      background: #ffffff20;
+    }
+    #usage {
+      margin: auto 0 12px;
+      padding: 10px 9px;
+      font-size: 12px;
+      color: #e0e3ff;
+      font-variant-numeric: tabular-nums;
+    }
+    #usage small {
+      display: block;
+      letter-spacing: 1px;
+      color: #b6bbdb;
+      margin-bottom: 5px;
+    }
+    #usage div {
+      display: grid;
+      grid-template-columns: 49px 1fr 44px;
+      gap: 4px;
+      align-items: center;
+      height: 26px;
+    }
+    #usage b { text-align: right }
+    #usage svg {
+      width: 100%;
+      height: 21px;
+      background: linear-gradient(#ffffff06 49%, #ffffff24 50%, #ffffff06 54%);
+      border-radius: 3px;
+    }
+    @media (max-width: 760px) {
+      #usage {
+        grid-column: 1/-1;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+        gap: 2px 14px;
+        margin: 0;
+        padding: 0;
+      }
+      #usage small { grid-column: 1/-1; margin: 0 }
+    }
+    .model {
+      background: #ffffff08;
+      border: 1px solid #ffffff23;
+      border-radius: 11px;
+      padding: 15px;
+    }
+    .model label { font-size: 12px; cursor: pointer; }
+    #modelProgress { width: 100%; height: 7px; }
+    #installHint:not([hidden]) {
+      display: block;
+      color: #e0e3ff;
+      overflow-wrap: anywhere;
+      margin-bottom: 8px;
+    }
+    .modelName {
+      font-weight: 650;
+    }
+    .modelName svg {
+      color: #bab6ff;
+    }
+    #mode:not([hidden]) { display: block; color: #b7eada; margin: 0 0 10px; }
+    @media (max-width: 760px) {
+      .model { flex-wrap: wrap; }
+      #mode:not([hidden]) { order: 4; width: 100%; margin: 0; }
+    }
+    #status {
+      display: block;
+      font-size: 12px;
+      color: #c5c9e6;
+      margin: 8px 0 15px;
+      overflow-wrap: anywhere;
+    }
+    #status:before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      display: inline-block;
+      border-radius: 50%;
+      background: #abaec6;
+      margin-right: 8px;
+    }
+    #status.ready:before {
+      background: #57d9ab;
+    }
+    .model button {
+      width: 100%;
+      font-size: 13px;
+    }
+    #stop {
+      background: #343756;
+      border-color: #494c70;
+      color: white;
+    }
+    #shutdown {
+      margin-top: 10px;
+      font-size: 13px;
+    }
+    main {
+      min-width: 0;
+    }
+    header {
+      height: 68px;
+      background: white;
+      padding: 0 4%;
+      border-bottom: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 13px;
+    }
+    header span {
+      color: #abb2c6;
+    }
+    header b {
+      color: var(--ink);
+      font-weight: 550;
+    }
+    .privacy {
+      color: #41675e;
+      font-size: 12px;
+      font-weight: 550;
+      gap: 6px;
+    }
+    .privacy svg {
+      color: #28886d;
+      width: 15px;
+    }
+    #info {
+      border: 0;
+      padding: 8px;
+      color: var(--muted);
+    }
+    dialog {
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 24px;
+      width: min(92vw, 490px);
+      color: var(--ink);
+    }
+    #batchReview { width: min(95vw, 940px); max-height: 90dvh; }
+    #batchReview article { padding: 16px 0; border-top: 1px solid var(--line); }
+    #batchReview pre {
+      background: #f5f6fb;
+      padding: 12px;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      max-height: 300px;
+      overflow: auto;
+      font-size: 13px;
+    }
+    #batchReview label { overflow-wrap: anywhere; min-width: 0; }
+    #batchReview .line, #reviewTools { flex-wrap: wrap; margin: 12px 0; }
+    dialog::backdrop {
+      background: #17173166;
+    }
+    .workspace {
+      max-width: 1260px;
+      margin: auto;
+      padding: 30px 4% 50px;
+    }
+    .workspace > section {
+      display: none;
+    }
+    [data-view="queue"] #imports,
+    [data-view="review"] #reviewPage,
+    [data-view="export"] #exportPage,
+    [data-view="settings"] #settings {
+      display: block;
+    }
+    [data-view="settings"] #profileShortcut {
+      display: none;
+    }
+    .product-name {
+      color: var(--accent);
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+    .title {
+      margin-bottom: 22px;
+    }
+    h1,
+    h2,
+    h3,
+    p {
+      margin: 0;
+    }
+    h1 {
+      font-size: 29px;
+      letter-spacing: -0.9px;
+    }
+    h2 {
+      font-size: 17px;
+      letter-spacing: -0.35px;
+    }
+    h3 {
+      font-size: 16px;
+      overflow-wrap: anywhere;
+      margin-bottom: 13px;
+    }
+    p {
+      color: var(--muted);
+      margin: 8px 0 16px;
+    }
+    p:empty {
+      display: none;
+    }
+    #profileShortcut {
+      font-size: 13px;
+      max-width: 100%;
+    }
+    #profileShortcut span {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .panel {
+      border: 1px solid var(--line);
+      border-radius: 13px;
+      background: white;
+      padding: 24px;
+      box-shadow: 0 2px 4px #14224504;
+    }
+    #drop {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 40px;
+      padding: 36px 20px;
+      border: 1.5px dashed #ada8ec;
+      background: #efefff;
+      border-radius: 13px;
+      margin-bottom: 24px;
+    }
+    #drop.hover {
+      background: #e0deff;
+      border-color: var(--accent);
+    }
+    #drop h2 {
+      font-size: 21px;
+      letter-spacing: -0.6px;
+    }
+    #drop p {
+      font-size: 13px;
+      margin: 5px 0 17px;
+    }
+    .illustration {
+      position: relative;
+      width: 109px;
+      height: 80px;
+      background: #7466dd;
+      border-radius: 9px;
+      transform: rotate(-6deg);
+      flex: none;
+    }
+    .illustration:before {
+      content: "";
+      position: absolute;
+      top: -9px;
+      width: 48px;
+      height: 20px;
+      background: #7466dd;
+      border-radius: 8px 12px 0 0;
+    }
+    .sheet {
+      position: absolute;
+      width: 83px;
+      height: 86px;
+      left: 15px;
+      bottom: 8px;
+      background: white;
+      border-radius: 7px;
+      transform: rotate(13deg);
+      box-shadow:
+        -6px 5px #d2d1fc,
+        0 1px 6px #4641bb20;
+    }
+    .sheet:before {
+      content: "";
+      display: block;
+      background: #cdcef5;
+      width: 48px;
+      height: 4px;
+      border-radius: 2px;
+      margin: 12px;
+      box-shadow: 0 9px #e1e1fa;
+    }
+    .front {
+      position: absolute;
+      inset: 21px -4px 0 0;
+      transform: skew(-9deg);
+      border-radius: 8px;
+      background: linear-gradient(150deg, #b3afff, #8275ee);
+      box-shadow: 0 9px 17px #4e45a421;
+    }
+    .arrow {
+      position: absolute;
+      right: -12px;
+      bottom: -11px;
+      border-radius: 50%;
+      width: 39px;
+      height: 39px;
+      border: 3px solid #efefff;
+      background: #5146c6;
+      transform: rotate(6deg);
+    }
+    .queuePanel {
+      padding: 0;
+      overflow: hidden;
+    }
+    .toolbar,
+    .footer,
+    #pages {
+      padding: 16px 21px;
+    }
+    #totals,
+    #position,
+    #notice,
+    #progress,
+    small {
+      color: var(--muted);
+      font-size: 12px;
+    }
+    .search {
+      position: relative;
+    }
+    .search i {
+      position: absolute;
+      left: 10px;
+      top: 11px;
+      color: var(--muted);
+    }
+    .search input {
+      padding-left: 34px;
+      width: 200px;
+    }
+    #list p,
+    #progress {
+      margin: 10px 20px;
+      overflow-wrap: anywhere;
+    }
+    #filter,
+    #search,
+    .footer button,
+    .queueRow button,
+    #pages button {
+      font-size: 13px;
+    }
+    .gridRow,
+    .queueRow {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 100px 120px 90px;
+      gap: 12px;
+      padding: 10px 22px;
+      align-items: center;
+      border-top: 1px solid var(--line);
+    }
+    .labels {
+      background: #f8f9fc;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 600;
+      border-bottom: 1px solid var(--line);
+    }
+    .labels span:last-child {
+      text-align: right;
+    }
+    .queueRow {
+      font-size: 13px;
+    }
+    .queueRow:first-child {
+      border-top: 0;
+    }
+    .queueRow div {
+      overflow-wrap: anywhere;
+      font-weight: 520;
+    }
+    .queueRow button {
+      justify-self: end;
+      min-height: 32px;
+      padding: 6px 10px;
+      color: #5043bc;
+    }
+    .badge {
+      justify-self: start;
+      border-radius: 6px;
+      padding: 4px 9px;
+      font-size: 12px;
+      font-weight: 550;
+      background: #edf0f5;
+      color: #536079;
+    }
+    .Review,
+    .Processing {
+      background: #efedff;
+      color: #5640bb;
+    }
+    .Approved {
+      background: #e2f6ed;
+      color: #166c49;
+    }
+    .Failed {
+      background: #fff0ed;
+      color: #a63628;
+    }
+    #empty {
+      display: grid;
+      justify-items: center;
+      padding: 42px 10px;
+    }
+    #empty i {
+      color: #9299b4;
+      margin-bottom: 12px;
+    }
+    #empty svg {
+      width: 34px;
+      height: 34px;
+    }
+    #empty p {
+      margin: 4px 0;
+      font-size: 13px;
+    }
+    .footer {
+      border-top: 1px solid var(--line);
+    }
+    #clear {
+      border: none;
+      color: #59637a;
+    }
+    #meter {
+      width: 100%;
+      height: 6px;
+      display: block;
+    }
+    #process {
+      min-width: 140px;
+    }
+    #settings {
+      max-width: 810px;
+    }
+    label {
+      display: block;
+      font-weight: 530;
+      margin: 13px 0 6px;
+    }
+    textarea {
+      display: block;
+      width: 100%;
+      height: 245px;
+      resize: vertical;
+      margin-top: 7px;
+      font:
+        14px/1.6 system-ui,
+        sans-serif;
+    }
+    textarea[readonly] {
+      background: #f8f9fc;
+    }
+    input[type="checkbox"] {
+      vertical-align: middle;
+      width: 16px;
+      height: 16px;
+      margin: 0 6px 1px 0;
+    }
+    #profileName {
+      display: block;
+      width: 100%;
+      margin-top: 6px;
+    }
+    #prefStatus {
+      display: block;
+      margin-top: 10px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    #deleteProfile {
+      color: #a43738;
+    }
+    #done,
+    #exportPage > button {
+      margin-top: 20px;
+    }
+    #reviewSelect {
+      flex: 1;
+    }
+    article {
+      border-top: 1px solid var(--line);
+      padding: 18px 0;
+    }
+    article button,
+    #settings button,
+    #bulkControls button {
+      margin: 4px 5px;
+    }
+    .panes {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .mapping {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 160px 36%;
+      gap: 10px;
+      align-items: center;
+      padding: 8px 0;
+      border-bottom: 1px solid var(--line);
+      overflow-wrap: anywhere;
+    }
+    #exportList {
+      max-height: 300px;
+      overflow: auto;
+    }
+    #exportList div {
+      padding: 10px;
+      border-top: 1px solid var(--line);
+      overflow-wrap: anywhere;
+    }
+    @media (max-width: 980px) {
+      body {
+        grid-template-columns: 200px minmax(0, 1fr);
+      }
+      aside {
+        padding: 18px 10px;
+      }
+      .brand {
+        gap: 7px;
+        padding: 0 3px 17px;
+      }
+      .wordmark { width: 105px; }
+      .brand small {
+        font-size: 9px;
+      }
+      #drop {
+        gap: 26px;
+      }
+      .gridRow,
+      .queueRow {
+        grid-template-columns: minmax(0, 1fr) 65px 90px 74px;
+        gap: 6px;
+        padding: 10px 14px;
+      }
+    }
+    @media (max-width: 760px) {
+      body {
+        display: block;
+      }
+      aside {
+        height: auto;
+        position: static;
+        display: grid;
+        grid-template-columns: 1fr auto;
+        gap: 12px;
+        padding: 13px;
+      }
+      nav {
+        grid-area: 3/1/4/-1;
+        display: flex;
+        gap: 3px;
+        overflow: auto;
+      }
+      nav button {
+        font-size: 12px;
+        padding: 9px 7px;
+        width: auto;
+        flex: 1;
+        justify-content: center;
+        gap: 5px;
+      }
+      nav small,
+      nav i[data-icon],
+      nav span:not(:empty),
+      header > div:first-child {
+        display: none;
+      }
+      .brand {
+        border: 0;
+        padding: 0;
+      }
+      #shutdown {
+        grid-area: 1/2;
+        padding: 6px;
+        font-size: 12px;
+        gap: 5px;
+        margin: 0;
+        width: auto;
+      }
+      .model {
+        grid-column: 1/-1;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 8px 10px;
+        font-size: 12px;
+      }
+      .model button {
+        width: auto;
+        min-height: 32px;
+        margin-left: auto;
+        padding: 6px 9px;
+      }
+      .modelName i[data-icon] {
+        display: none;
+      }
+      #status {
+        margin: 0;
+        flex: 1;
+      }
+      header {
+        height: 40px;
+        justify-content: end;
+      }
+      .workspace {
+        padding-top: 15px;
+      }
+      .panes,
+      .mapping {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      #drop {
+        flex-direction: column;
+        gap: 25px;
+        text-align: center;
+        padding: 25px 12px;
+      }
+      .illustration {
+        zoom: 0.7;
+      }
+      .importButtons {
+        justify-content: center;
+      }
+      .toolbar,
+      .footer {
+        padding: 12px;
+      }
+      .gridRow,
+      .queueRow {
+        grid-template-columns: minmax(0, 1fr) 85px 69px;
+        font-size: 12px;
+      }
+      .gridRow span:nth-child(2),
+      .queueRow small.size {
+        display: none;
+      }
+      .queueRow button {
+        font-size: 12px;
+        padding: 5px;
+      }
+      .search {
+        flex: 1;
+        min-width: 110px;
+      }
+      #search {
+        width: 100%;
+      }
+      .toolbar > .flex {
+        width: 100%;
+      }
+      .title {
+        margin-bottom: 12px;
+      }
+      h1 {
+        font-size: 23px;
+      }
+      .panel:not(.queuePanel) {
+        padding: 15px;
+      }
+      #profileShortcut {
+        max-width: 54%;
+      }
+      .footer .flex {
+        gap: 5px;
+      }
+      #process {
+        min-width: 100px;
+      }
+    }
+    #domain,
+    #extraRemove,
+    #extraRetain {
+      display: block;
+      width: 100%;
+      margin-top: 6px;
+    }
+    .policyNote {
+      padding: 12px 16px;
+      background: #efefff;
+      border-radius: 8px;
+      overflow-wrap: anywhere;
+    }
+    .alert {
+      background: #fff4d6;
+      color: #79511a;
+      padding: 10px 14px;
+      border-radius: 7px;
+      overflow-wrap: anywhere;
+    }
+    #checks label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      overflow-wrap: anywhere;
+    }
+    #checks {
+      max-height: 260px;
+      overflow: auto;
+    }
+    #settings summary {
+      cursor: pointer;
+      color: var(--accent);
+    }
+  </style>
+  <body data-view="queue" spellcheck="false">
+    <aside>
+      <div class="brand">
+        <div class="wordmark"><img src="/DAIS_LOGO.png" alt="DAIS" /></div>
+        <span class="edition">Mark 1</span>
+        <small>by AGOMUC PROGRAM</small>
+      </div>
+      <nav aria-label="Workspace">
+        <small>WORKSPACE</small>
+        <button data-page="queue" aria-current="page">
+          <i data-icon="stack"></i>File queue<span id="queueCount"></span>
+        </button>
+        <button data-page="review">
+          <i data-icon="inspect"></i>Review<span id="reviewCount"></span>
+        </button>
+        <button data-page="export">
+          <i data-icon="download"></i>Export<span id="exportCount"></span>
+        </button>
+        <small>SETTINGS</small>
+        <button data-page="settings">
+          <i data-icon="sliders"></i>Preferences
+        </button>
+      </nav>
+      <section id="usage" title="Whole computer · Last 30 readings · Scale 0–100%">
+        <small>SYSTEM USAGE</small>
+      </section>
+      <div class="model">
+        <div class="modelName">
+          <i data-icon="chip"></i>
+          <span id="modelName">Qwen3 4B</span>
+        </div>
+        <label><input type="checkbox" id="modelChoice" aria-describedby="installHint" disabled />Use larger model (8B)</label>
+        <small id="installHint">Checking local models…</small>
+        <progress id="modelProgress" aria-label="Model download" max="100" hidden></progress>
+        <output id="status" aria-live="polite">Checking</output>
+        <small id="mode" hidden></small>
+        <button id="start"><i data-icon="play"></i>Start model</button>
+        <button id="stop" hidden><i data-icon="stop"></i><span id="stopText">Stop model</span></button>
+      </div>
+      <button id="shutdown"><i data-icon="power"></i>Shut down app</button>
+    </aside>
+    <main>
+      <header>
+        <div class="flex">
+          <i data-icon="layout"></i>Workspace <span> / </span>
+          <b id="crumb">File queue</b>
+        </div>
+        <div class="flex">
+          <span class="flex privacy"
+            ><i data-icon="lock"></i>Local processing</span
+          ><button id="info" aria-label="About DAIS Mark 1" title="About DAIS Mark 1">
+            <i data-icon="info"></i>
+          </button>
+        </div>
+      </header>
+      <dialog id="about" aria-labelledby="aboutTitle">
+        <h2 id="aboutTitle" class="flex"><img src="/DAIS-icon.svg" width="42" height="42" alt="" />DAIS Mark 1</h2>
+        <p><strong>Data Anonymisation and Identity Sanitisation</strong></p>
+        <p>
+          An open-source, offline data anonymisation utility designed to remove
+          personally identifiable information while retaining analytically
+          valuable data.
+        </p>
+        <div class="publisher-card">
+          <span class="origin">Engineered in India</span>
+          <p>Developed by <strong>AGOMUC PROGRAM</strong>, a DPIIT-recognised startup.
+          The recognition applies to the developer and does not certify DAIS.</p>
+          <a href="https://www.startupindia.gov.in/content/sih/en/startupgov/validate-startup-recognition.html" target="_blank" rel="noopener noreferrer">Verify startup recognition on Startup India ↗</a>
+          <small> (Internet required)</small>
+        </div>
+        <p>Open source · Apache 2.0 · Local AI processing</p>
+        <p>
+          Inference and OCR run on this computer. Files and reviews stay in this
+          session until you export them. Closing or refreshing the tab clears
+          your queue.
+        </p>
+        <div class="publisher-card">
+          <div class="line"><strong>__VERSION__</strong>
+            <button id="checkUpdates">Check for updates</button>
+          </div>
+          <p id="updateStatus" role="status">Checks GitHub only when requested. No documents are sent.</p>
+          <button id="downloadUpdate" class="primary" hidden>Download update</button>
+        </div>
+        <form method="dialog"><button class="primary">Close</button></form>
+      </dialog>
+      <div class="workspace">
+        <div id="publisher">
+          <span class="origin">Engineered in India</span>
+          <button id="recognition" aria-haspopup="dialog" aria-controls="about">AGOMUC PROGRAM · DPIIT-recognised startup</button>
+        </div>
+        <div class="product-name">Data Anonymisation and Identity Sanitisation</div>
+        <div class="line title">
+          <h1 id="heading">File queue</h1>
+          <button id="profileShortcut" data-page="settings">
+            <i data-icon="sliders"></i><span id="activeProfile"></span
+            ><i data-icon="chevron"></i>
+          </button>
+        </div>
+        <section id="settings" class="panel">
+          <h2>Processing preferences</h2>
+          <p>Save a reusable profile or adjust the next run.</p>
+          <fieldset
+            id="preferences"
+            style="border: none; padding: 0; min-width: 0"
+          >
+            <label>Processing profile<select id="domain"></select></label>
+            <div class="policyNote" id="policyNote"></div>
+            <label
+              ><input id="enabled" type="checkbox" /> Use saved
+              instructions</label
+            >
+            <select id="profiles" aria-label="Saved profiles"></select>
+            <button id="newProfile">New profile</button>
+            <label
+              >Profile name
+              <input
+                id="profileName"
+                maxlength="60"
+                placeholder="Monthly analysis"
+            /></label>
+            <label
+              >Additional instructions
+              <textarea
+                id="instructions"
+                maxlength="600"
+                style="height: 86px"
+                placeholder="Remove employee names while preserving salary and department."
+              ></textarea>
+            </label>
+            <label
+              ><input type="checkbox" id="analysis" checked /> Automatically
+              extract structured data</label
+            >
+            <label
+              >Custom output fields, separated by commas<input
+                id="schema"
+                style="width: 100%"
+                placeholder="department, salary, role"
+            /></label>
+            <p>
+              Leave blank to use profile-specific extraction fields. Switch off
+              extraction to review redacted text or original table columns.
+            </p>
+            <label
+              >Preferred download
+              <select id="preferred">
+                <option>JSON</option>
+                <option>XLSX</option>
+                <option>CSV</option>
+              </select></label
+            >
+            <details>
+              <summary>Additional field rules and validation</summary>
+              <label
+                >Also remove<input
+                  id="extraRemove"
+                  placeholder="Membership number, badge code"
+              /></label>
+              <label
+                >Preserve when allowed<input
+                  id="extraRetain"
+                  placeholder="Region, team"
+              /></label>
+              <div id="checks"></div>
+            </details>
+            <p>
+              Only save reusable rules. Saved profiles are visible to other
+              users of this browser profile.
+            </p>
+            <button class="primary" id="saveProfile">Save preferences</button>
+            <button id="deleteProfile">Delete profile</button>
+            <output id="prefStatus" aria-live="polite"></output>
+          </fieldset>
+          <button id="done" data-page="queue">Back to queue</button>
+        </section>
+        <section id="imports">
+          <div id="addressPolicy" class="line" style="flex-wrap:wrap;margin-bottom:12px">
+            <span id="addressNote"></span>
+            <button id="useLaw" hidden>Use law enforcement profile</button>
+          </div>
+          <div id="drop">
+            <div class="illustration" aria-hidden="true">
+              <div class="sheet"></div>
+              <div class="front"></div>
+              <div class="arrow"><i data-icon="up"></i></div>
+            </div>
+            <div>
+              <h2>Drop files here</h2>
+              <p>PDF and TXT up to 10 MB · XLSX, CSV and JSON up to 64 MB</p>
+              <div class="flex importButtons">
+                <input
+                  hidden
+                  id="files"
+                  type="file"
+                  multiple
+                  accept=".pdf,.xlsx,.csv,.json,.txt"
+                />
+                <input
+                  hidden
+                  id="folder"
+                  type="file"
+                  webkitdirectory
+                  multiple
+                />
+                <button class="primary" id="pickFiles">
+                  <i data-icon="plus"></i>Add files
+                </button>
+                <button id="pickFolder" title="Include files in subfolders">
+                  <i data-icon="folder"></i>Choose folder
+                </button>
+              </div>
+            </div>
+          </div>
+          <p id="notice" role="status"></p>
+          <div class="panel queuePanel">
+            <div class="line toolbar">
+              <div class="flex">
+                <h2>Documents</h2>
+                <span id="totals"></span>
+              </div>
+              <div class="flex">
+                <div class="search">
+                  <i data-icon="search"></i
+                  ><input
+                    type="search"
+                    id="search"
+                    placeholder="Search files"
+                    aria-label="Search file or folder"
+                  />
+                </div>
+                <select id="filter" aria-label="Filter queue">
+                  <option value="">All statuses</option>
+                  <option>Queued</option>
+                  <option>Processing</option>
+                  <option>Review</option>
+                  <option>Approved</option>
+                  <option>Failed</option>
+                </select>
+              </div>
+            </div>
+            <div class="gridRow labels">
+              <span>File name</span><span>Size</span><span>Status</span
+              ><span>Action</span>
+            </div>
+            <div id="empty">
+              <i data-icon="inbox"></i><strong>No files in the queue</strong>
+              <p>Add files or a folder to get started.</p>
+            </div>
+            <div id="list" hidden>
+              <div id="items"></div>
+              <div class="line" id="pages">
+                <button id="prev">Previous</button><span id="position"></span
+                ><button id="next">Next</button>
+              </div>
+            </div>
+            <progress id="meter" max="1" hidden></progress>
+            <p id="progress" role="status"></p>
+            <div class="line footer">
+              <button id="clear" disabled>
+                <i data-icon="trash"></i>Clear queue
+              </button>
+              <div class="flex">
+                <button id="retry" hidden>Retry failed</button
+                ><button id="pauseQueue" disabled>Pause</button
+                ><button id="process" class="primary" disabled>
+                  Prepare queue
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+        <section id="reviewPage" class="panel">
+          <div class="line">
+            <select
+              id="reviewSelect"
+              aria-label="Select file for review"
+            ></select
+            ><button id="back" data-page="queue">Back to queue</button>
+          </div>
+          <p id="reviewEmpty">Prepare files in the queue to begin reviewing.</p>
+          <div id="reviewTools" class="flex" hidden>
+            <button id="openBatch" class="primary">Batch review</button>
+            <button id="nextIndividual">Next individual review</button>
+            <button data-page="export">Export approved</button>
+          </div>
+          <dialog id="batchReview" aria-labelledby="batchTitle">
+            <div class="line">
+              <h2 id="batchTitle"></h2>
+              <form method="dialog"><button>Close</button></form>
+            </div>
+            <p>Inspect the proposed outputs. Uncheck files to hold them for individual review.
+              For large tables, only five evenly spaced rows per sheet appear here.
+              A sample can miss identifiers elsewhere.</p>
+            <div id="batchList"></div>
+            <p>Approval includes all rows in the checked files. Open individual review to check the source or inspect other rows.</p>
+            <button class="primary" id="acceptBatch">Approve checked files and continue</button>
+          </dialog>
+          <div id="reviews" hidden>
+            <p>
+              Check names, phone numbers and locations against the source.
+              Retained details may still identify people.
+            </p>
+          </div>
+        </section>
+        <section id="exportPage" class="panel">
+          <h2>Bulk export</h2>
+          <p>Combine approved records into one file, or download a ZIP with a numbered folder per file and one output per sheet. Original filenames stay out of the download.</p>
+          <p id="exportEmpty">
+            Approve all sheets or the document in Review to include a file.
+          </p>
+          <div hidden id="combined">
+            <p id="approvedCount"></p>
+            <div id="exportList"></div>
+            <div id="bulkControls"></div>
+          </div>
+          <button data-page="review">Go to review</button>
+        </section>
+      </div>
+    </main>
+    <script type="application/json" id="templates">
+      __PROFILES__
+    </script>
+    <script>
+      // Presentation convenience only. Browser-level controls require managed policy.
+      window.addEventListener("keydown", (event) => {
+        if (event.getModifierState("AltGraph")) return;
+        const key = event.key.toLowerCase();
+        const inspect = (event.ctrlKey && event.shiftKey && !event.altKey) ||
+                        (event.metaKey && event.altKey);
+        if (key === "f12" || (inspect && ["i", "j", "c", "k"].includes(key)) ||
+            (event.ctrlKey && !event.altKey && !event.shiftKey && key === "u") ||
+            (event.metaKey && event.altKey && key === "u")) {
+          event.preventDefault();
+        }
+      }, true);
+      window.addEventListener("contextmenu", (event) => event.preventDefault(), true);
+
+      const el = (id) => document.getElementById(id),
+        key = "__TOKEN__";
+      const updateCheck = el("checkUpdates"), updateSave = el("downloadUpdate");
+      let availableUpdate = null;
+      async function updateAction(download) {
+        const status = el("updateStatus");
+        updateCheck.disabled = updateSave.disabled = true;
+        status.textContent = download ? "Downloading and checking SHA-256…" : "Checking GitHub…";
+        try {
+          const response = await fetch("/api/updates/" + (download ? "download" : "check"), {
+            method: "POST",
+            headers: {"X-Sentinel-Key": key, "Content-Type": "application/json"},
+            body: JSON.stringify(download ? availableUpdate : {}),
+          });
+          if (!response.ok) throw Error((await response.json()).error);
+          if (!download) {
+            availableUpdate = (await response.json()).package;
+            status.textContent = availableUpdate ?
+              availableUpdate.version + " available · " + Math.ceil(availableUpdate.size / 1024) + " KB" :
+              "You have the latest available version.";
+          } else {
+            const link = document.createElement("a");
+            link.href = URL.createObjectURL(await response.blob());
+            link.download = availableUpdate.name;
+            link.click();
+            setTimeout(() => URL.revokeObjectURL(link.href), 30000);
+            status.textContent = "ZIP verified. Save your work and shut down DAIS before installing. See README for instructions.";
+            availableUpdate = null;
+          }
+        } catch (error) {
+          availableUpdate = null;
+          status.textContent = error.message;
+        } finally {
+          updateCheck.disabled = updateSave.disabled = false;
+          updateSave.hidden = !availableUpdate;
+        }
+      }
+      updateCheck.onclick = () => updateAction(false);
+      updateSave.onclick = () => updateAction(true);
+      const icons = {
+        stack: "M2 7l10-5 10 5-10 5z M2 12l10 5 10-5 M2 17l10 5 10-5",
+        inspect:
+          "M14 2H5v20h14v-5M14 2v5h5l-5-5 M17 12a4 4 0 1 1-8 0 4 4 0 0 1 8 0 M16 15l5 5",
+        download: "M12 3v12m-5-5 5 5 5-5M3 15v6h18v-6",
+        sliders:
+          "M3 7h3m4 0h11M3 17h11m4 0h3 M10 7a2 2 0 1 1-4 0 2 2 0 1 1 4 0 M18 17a2 2 0 1 1-4 0 2 2 0 1 1 4 0",
+        chip: "M5 5h14v14H5zM9 9h6v6H9zM9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3m14-6h3m-3 6h3",
+        play: "M6 4v16l14-8z",
+        stop: "M5 5h14v14H5z",
+        power: "M12 2v10m-6-7a9 9 0 1 0 12 0",
+        layout: "M3 4h18v16H3z M9 4v16",
+        lock: "M5 10h14v11H5zM8 10V7a4 4 0 0 1 8 0v3M12 14v3",
+        info: "M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0 M12 11v5M12 7v.5",
+        chevron: "M9 6l6 6-6 6",
+        up: "M12 20V4m-6 6 6-6 6 6",
+        plus: "M12 4v16M4 12h16",
+        folder:
+          "M2 6a2 2 0 0 1 2-2h6l3 3h7a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2z",
+        search: "M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0 M15 15l6 6",
+        inbox: "M3 13l4-9h10l4 9v7H3zM3 13h6l1 3h4l1-3h6",
+        trash: "M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7m4-7v7",
+      };
+      for (const icon of document.querySelectorAll("[data-icon]")) {
+        icon.innerHTML =
+          '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="' +
+          icons[icon.dataset.icon] +
+          '"/></svg>';
+      }
+      el("recognition").onclick = el("info").onclick = () => el("about").showModal();
+      const views = {
+        queue: "File queue",
+        review: "Review",
+        export: "Export",
+        settings: "Preferences",
+      };
+      function navigate(view) {
+        document.body.dataset.view = view;
+        el("crumb").textContent = el("heading").textContent = views[view];
+        for (const button of document.querySelectorAll("nav button")) {
+          if (button.dataset.page === view)
+            button.setAttribute("aria-current", "page");
+          else button.removeAttribute("aria-current");
+        }
+        window.scrollTo(0, 0);
+      }
+      for (const button of document.querySelectorAll("[data-page]"))
+        button.onclick = () => navigate(button.dataset.page);
+      function openReview(item) {
+        selected = item;
+        for (const entry of queue.values()) entry.panel.hidden = entry !== item;
+        el("reviewSelect").value = item.id;
+        navigate("review");
+      }
+      el("reviewSelect").onchange = () =>
+        openReview(queue.get(el("reviewSelect").value));
+      function syncWorkspace(all, complete, approvedCount) {
+        el("queueCount").textContent = all.length || "";
+        el("reviewCount").textContent = complete - approvedCount || "";
+        el("exportCount").textContent = approvedCount || "";
+        el("empty").hidden = !!all.length;
+        el("reviewEmpty").hidden = !!complete;
+        el("reviewTools").hidden = !complete;
+        const pending = all.filter(i => i.state === "Review" && !approved(i));
+        const manual = pending.filter(individual).length;
+        el("nextIndividual").textContent = "Individual review · " + manual;
+        el("nextIndividual").disabled = !manual;
+        el("openBatch").textContent = "Batch review · " + (pending.length - manual);
+        el("openBatch").disabled = pending.length === manual;
+        el("reviewSelect").hidden = !complete;
+        el("exportEmpty").hidden = !!approvedCount;
+        const options = el("reviewSelect");
+        if (options.length !== complete) {
+          options.replaceChildren();
+          for (const item of all)
+            if (item.state === "Review")
+              options.add(new Option(item.path, item.id));
+          if (selected) options.value = selected.id;
+        }
+        const list = el("exportList");
+        list.replaceChildren();
+        let number = 0;
+        for (const item of all)
+          if (approved(item)) list.append(element("div",
+            "file-" + String(++number).padStart(4, "0") + " · " + item.path));
+      }
+
+      let busy = false,
+        closed = false,
+        ready = false,
+        batch = 0;
+      let pending = Promise.resolve();
+      function api(path, data) {
+        if (["start", "stop", "shutdown"].includes(path))
+          return request(path, data);
+        const job = pending.then(() => request(path, data));
+        pending = job.catch(() => {});
+        return job;
+      }
+      async function request(path, data) {
+        const res = await fetch("/api/" + path, {
+          method: "POST",
+          headers: {
+            "X-Sentinel-Key": key,
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify(data || {}),
+        });
+        const obj = await res.json();
+        if (!res.ok) throw Error(obj.error);
+        return obj;
+      }
+
+      const meters = new Map();
+      function showUsage(values = {}) {
+        const names = new Set(["CPU", "RAM", ...meters.keys(), ...Object.keys(values)]);
+        for (const name of names) {
+          if (!meters.has(name)) {
+            const row = document.createElement("div");
+            row.innerHTML = '<span></span><svg aria-hidden="true" viewBox="0 0 120 24" preserveAspectRatio="none"><path fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><b></b>';
+            row.firstChild.textContent = name;
+            const path = row.querySelector("path");
+            const colors = {CPU:"#b7a8ff", RAM:"#56dbc2", GPU:"#71bcff", VRAM:"#ffbf79"};
+            path.setAttribute("stroke", colors[name.split(" ")[0]]);
+            el("usage").append(row);
+            meters.set(name, {path, label:row.lastChild, samples:[]});
+          }
+          const {path, label, samples} = meters.get(name);
+          const value = values[name];
+          label.textContent = Number.isFinite(value) ? Math.round(value) + "%" : "—";
+          samples.push(value);
+          if (samples.length > 30) samples.shift();
+          let line = "";
+          samples.forEach((v, i) => {
+            if (!Number.isFinite(v)) return;
+            const x = 118 - (samples.length - 1 - i) * 4;
+            const y = 22 - v / 5;
+            line += Number.isFinite(samples[i-1]) ? 'L' + x + ' ' + y : 'M' + x + ' ' + y + 'h0.1';
+          });
+          path.setAttribute("d", line);
+        }
+      }
+
+      const modelChoice = el("modelChoice");
+      let changingModel = false;
+      let pollId = 0;
+      async function startSelected() {
+        if (changingModel) return;
+        if (busy || runningTable) {
+          modelChoice.checked = !modelChoice.checked;
+          return;
+        }
+        changingModel = true;
+        modelChoice.disabled = el("start").disabled = true;
+        ++pollId;
+        const large = modelChoice.checked;
+        try {
+          await api("start", {model: large ? "8B" : "4B", install: large});
+        } catch (error) {
+          alert(error.message);
+        } finally {
+          changingModel = false;
+          await poll();
+        }
+      }
+      modelChoice.onchange = startSelected;
+      el("start").onclick = startSelected;
+      async function poll() {
+        if (closed || changingModel) return;
+        const id = ++pollId;
+        const previouslyReady = ready;
+        try {
+          const r = await (await fetch("/api/status")).json();
+          if (id !== pollId || closed) return;
+          const large = r.model === "8B";
+          modelChoice.checked = large;
+          el("modelName").textContent = "Qwen3 " + r.model;
+          const downloading = /^(Downloading|Verifying)/.test(r.status);
+          const progress = el("modelProgress");
+          progress.hidden = !downloading;
+          const percent = r.status.match(/(\d+)%/);
+          if (percent) progress.value = Number(percent[1]);
+          else progress.removeAttribute("value");
+          el("installHint").textContent = downloading ? "Hugging Face · 5.03 GB" :
+            r.installed.includes("8B") ?
+              (large ? "Uncheck to start 4B." : "8B installed · Check to start.") :
+              (large ? "Start to retry or uncheck for 4B." : "Check to download 5.03 GB from Hugging Face and start 8B.");
+          el("stopText").textContent = downloading ? "Cancel download" : "Stop model";
+          showUsage(r.usage);
+          el("mode").textContent = r.mode || "";
+          el("mode").hidden = !r.mode;
+          el("status").textContent = r.status;
+          ready = r.status === "Ready";
+        } catch {
+          if (id !== pollId || closed) return;
+          showUsage();
+          el("mode").hidden = true;
+          el("status").textContent = "Disconnected";
+          ready = false;
+        }
+        if (closed) return;
+        el("status").classList.toggle("ready", ready);
+        const active =
+          ready ||
+          /^(Preparing|Downloading|Verifying|Loading|Cancelling)/.test(el("status").textContent);
+        modelChoice.disabled = (active && !ready) || busy || runningTable ||
+          el("status").textContent === "Disconnected";
+        el("start").disabled = false;
+        el("stop").disabled = el("status").textContent === "Cancelling";
+        el("start").hidden = active;
+        el("stop").hidden = !active;
+        if (previouslyReady !== ready) display();
+        else updateQueueControls();
+      }
+      for (const action of ["stop", "shutdown"])
+        el(action).onclick = async () => {
+          try {
+            if (
+              action === "shutdown" &&
+              !confirm("Shut down and clear the current reviews?")
+            )
+              return;
+            await api(action);
+            if (action === "shutdown") {
+              closed = true;
+              document.body.style.display = "block";
+              document.body.style.padding = "40px";
+              document.body.textContent = "DAIS is shut down.";
+            } else await poll();
+          } catch (e) {
+            if (!closed) el("progress").textContent = e.message;
+          }
+        };
+      function element(tag, text) {
+        const n = document.createElement(tag);
+        if (text) n.textContent = text;
+        return n;
+      }
+      const storageKey = "sentinel.preferences.v1";
+      const prefs = JSON.parse(
+        localStorage.getItem(storageKey) || '{"items":[],"active":-1}',
+      );
+      function remember() {
+        localStorage.setItem(storageKey, JSON.stringify(prefs));
+      }
+      const domains = JSON.parse(
+        document.getElementById("templates").textContent,
+      );
+      for (const [id, t] of Object.entries(domains))
+        el("domain").add(new Option(t.label, id));
+      const splitLabels = (id) =>
+        el(id)
+          .value.split(",")
+          .map((x) => x.trim())
+          .filter(Boolean);
+      function policyInput() {
+        const validators = Object.fromEntries(
+          [...el("checks").querySelectorAll("select")]
+            .filter((x) => x.value && !x.disabled)
+            .map((x) => [x.dataset.field, x.value]),
+        );
+        return {
+          profile: el("domain").value,
+          instructions: el("instructions").value.trim(),
+          fields: splitLabels("schema"),
+          analysis: el("analysis").checked,
+          remove: splitLabels("extraRemove"),
+          retain: splitLabels("extraRetain"),
+          validators,
+          format: el("preferred").value,
+        };
+      }
+      function checks(saved = {}) {
+        const t = domains[el("domain").value];
+        let fields = splitLabels("schema");
+        if (!fields.length && el("analysis").checked) fields = t.fields;
+        el("checks").replaceChildren();
+        for (const field of fields) {
+          const label = element("label", field);
+          const select = element("select");
+          select.dataset.field = field;
+          for (const value of [
+            "",
+            "number",
+            "date",
+            "time",
+            "latitude",
+            "longitude",
+          ])
+            select.add(new Option(value || "Source value", value));
+          select.value = t.validators[field] || saved[field] || "";
+          select.disabled = Object.hasOwn(t.validators, field);
+          label.append(select);
+          el("checks").append(label);
+        }
+      }
+      function addressPolicy() {
+        const domain = el("domain").value;
+        const fields = splitLabels("schema");
+        const note = el("addressNote");
+        el("useLaw").hidden = domain !== "general";
+        if (domain === "law") {
+          note.textContent = !fields.length && el("analysis").checked ?
+            "Excel and JSON include incident_address and recovery_address when available." :
+            "Custom output · Check your address fields in Preferences.";
+        } else if (domain === "custom") {
+          note.textContent = "Custom output · Check your address fields in Preferences.";
+        } else {
+          note.textContent = domains[domain].label + " removes addresses. Change the profile before preparing files.";
+        }
+      }
+      el("useLaw").onclick = () => {
+        if (!confirm("Use the law enforcement profile for queued files? It removes names and phone numbers but retains incident locations. This resets current instructions. Already prepared files must be added again.")) return;
+        el("domain").value = "law";
+        el("domain").onchange();
+      };
+      el("analysis").addEventListener("change", addressPolicy);
+      el("schema").addEventListener("input", addressPolicy);
+      function loadDomain(profile) {
+        addressPolicy();
+        const t = domains[el("domain").value];
+        el("activeProfile").textContent = profile?.name || t.label;
+        el("policyNote").replaceChildren(
+          element("strong", "Always remove " + t.remove.join(", ")),
+          element("p", t.prompt),
+          element(
+            "small",
+            t.fields.length
+              ? "Extraction fields · " + t.fields.join(", ")
+              : "Add custom fields below for structured extraction.",
+          ),
+        );
+        el("preferred").value = profile?.format || t.format;
+        el("extraRemove").value = (profile?.remove || []).join(", ");
+        el("extraRetain").value = (profile?.retain || []).join(", ");
+        checks(profile?.validators);
+      }
+      el("domain").onchange = () => {
+        const domain = el("domain").value;
+        activate(-1);
+        el("domain").value = domain;
+        loadDomain();
+      };
+      el("analysis").onchange = () => checks(policyInput().validators);
+      const precisionWarning = __PRECISION_WARNING__;
+      function warnings(parent, messages) {
+        for (const text of new Set(messages || [])) {
+          const p = element("p", text);
+          p.className = text === precisionWarning ? "alert precision" : "alert";
+          parent.append(p);
+        }
+      }
+      function showProfile(index) {
+        const profile = prefs.items[index];
+        el("activeProfile").textContent = profile?.name || "Preferences";
+        el("profileName").value = profile?.name || "";
+        el("instructions").value = profile?.instructions || "";
+        el("schema").value = profile?.schema || "";
+        el("analysis").checked = profile?.analysis ?? true;
+        el("domain").value = profile ? profile.profile || "law" : "general";
+        loadDomain(profile);
+        el("profiles").replaceChildren(
+          new Option("One-time instructions", "-1"),
+        );
+        prefs.items.forEach((item, i) =>
+          el("profiles").add(new Option(item.name, i)),
+        );
+        el("profiles").value = String(index);
+        el("enabled").checked = !!profile;
+        el("deleteProfile").disabled = !profile;
+        el("prefStatus").textContent = profile
+          ? "Saved locally"
+          : "Using current entries only";
+      }
+      function activate(index) {
+        prefs.active = index;
+        showProfile(index);
+        remember();
+      }
+      showProfile(prefs.active);
+      el("profiles").onchange = () => activate(Number(el("profiles").value));
+      el("newProfile").onclick = () => activate(-1);
+      el("enabled").onchange = () => {
+        if (!el("enabled").checked) activate(-1);
+        else if (prefs.items.length) activate(0);
+        else {
+          el("enabled").checked = false;
+          el("prefStatus").textContent = "Save a profile first.";
+        }
+      };
+      for (const id of ["profileName", "instructions", "schema"])
+        el(id).oninput = () => {
+          if (id === "schema") checks(policyInput().validators);
+          el("prefStatus").textContent = "Current run only until saved";
+        };
+      el("saveProfile").onclick = async () => {
+        const name = el("profileName").value.trim();
+        if (!name) {
+          el("prefStatus").textContent = "Enter a profile name.";
+          return;
+        }
+        const index = prefs.active < 0 ? prefs.items.length : prefs.active;
+        if (prefs.items.some((item, i) => item.name === name && i !== index)) {
+          el("prefStatus").textContent = "Choose a unique name.";
+          return;
+        }
+        const settings = policyInput();
+        try {
+          await api("preferences", settings);
+        } catch (error) {
+          el("prefStatus").textContent = error.message;
+          return;
+        }
+        prefs.items[index] = {
+          ...settings,
+          name,
+          instructions: el("instructions").value,
+          schema: el("schema").value,
+          analysis: el("analysis").checked,
+        };
+        activate(index);
+      };
+      el("deleteProfile").onclick = () => {
+        if (prefs.active >= 0 && confirm("Delete this profile?")) {
+          prefs.items.splice(prefs.active, 1);
+          activate(-1);
+        }
+      };
+      function exportControls(parent, id, getRows, plain) {
+        const check = element("input");
+        check.type = "checkbox";
+        check.className = "approve";
+        check.getRows = getRows;
+        const label = element("label");
+        label.append(check, " I reviewed the results and approve this export.");
+        const format = element("select");
+        format.setAttribute("aria-label", "Export format");
+        for (const t of ["JSON", "XLSX", "CSV", ...(plain ? ["TXT"] : [])])
+          format.add(new Option(t, t));
+        if (id === "batch")
+          for (const t of ["JSON", "XLSX", "CSV"])
+            format.add(new Option("ZIP · Separate " + t + " outputs", "ZIP-" + t));
+        const preferred = parent.closest("[data-format]")?.dataset.format;
+        if (preferred) format.value = preferred;
+        const save = element("button", "Export reviewed data"),
+          error = element("output");
+        if (id === "batch") save.textContent = "Export approved files";
+        save.className = "primary";
+        save.disabled = true;
+        check.onchange = () => (save.disabled = !check.checked);
+        save.onclick = async () => {
+          save.disabled = true;
+          error.textContent = "";
+          try {
+            const fmt = format.value.toLowerCase();
+            const archive = fmt.startsWith("zip-");
+            const rows = archive ? undefined : getRows();
+            const groups = archive ? [...queue.values()].filter(approved).map(item =>
+              [...item.panel.querySelectorAll("input.approve")].map(c => c.getRows())) : undefined;
+            let blob;
+            if (fmt === "json")
+              blob = new Blob(
+                [JSON.stringify(plain ? rows[0] : rows, null, 2)],
+                {
+                  type: "application/json",
+                },
+              );
+            else if (fmt === "txt")
+              blob = new Blob([plain.value], { type: "text/plain" });
+            else {
+              const res = await fetch("/api/export", {
+                method: "POST",
+                headers: {
+                  "X-Sentinel-Key": key,
+                  "Content-Type": "application/json",
+                },
+                body: JSON.stringify({ rows, groups, format: fmt, approved: true }),
+              });
+              if (!res.ok) throw Error((await res.json()).error);
+              blob = await res.blob();
+            }
+            const url = URL.createObjectURL(blob),
+              link = element("a");
+            link.href = url;
+            link.download = "reviewed-" + id + "." + (archive ? "zip" : fmt);
+            link.click();
+            setTimeout(() => URL.revokeObjectURL(url), 2000);
+          } catch (e) {
+            error.textContent = e.message;
+          } finally {
+            save.disabled = !check.checked;
+          }
+        };
+        parent.append(label, format, save, error);
+        if (id !== "batch") check.addEventListener("change", refreshApprovals);
+        return () => {
+          check.checked = false;
+          save.disabled = true;
+        };
+      }
+      function tableReview(t, name, id, instructions, fields, analysis, panel) {
+        const card = element("article");
+        card.append(
+          element(
+            "h3",
+            name +
+              " · " +
+              t.rows.length.toLocaleString() +
+              (t.rows.length === 1 ? " record" : " records"),
+          ),
+          element(
+            "p",
+            "Check Qwen’s proposed actions. Review text runs Qwen on each value. Keep copies values unchanged.",
+          ),
+        );
+        const settings = panel.settings;
+        card.dataset.format = settings.format;
+        warnings(card, t.warnings);
+        const notices = element("div");
+        card.append(notices);
+        const issues = new Set();
+        const controls = t.keys.map((key, i) => {
+          const row = element("div");
+          row.className = "mapping";
+          const label = element("span", key),
+            sample = element("small", String(t.rows[0][i] ?? "").slice(0, 90));
+          label.append(element("br"), sample);
+          const action = element("select");
+          for (const [v, title] of [
+            ["keep", "Keep"],
+            ["remove", "Remove"],
+            ["review", "Review text"],
+          ])
+            action.add(new Option(title, v));
+          action.value = t.actions[i];
+          action.setAttribute("aria-label", key + " action");
+          const output = element("input");
+          output.value = key;
+          output.setAttribute("aria-label", key + " output name");
+          if (fields.length) {
+            const norm = (s) => s.toLowerCase().replace(/[ _-]/g, "");
+            const match =
+              fields.find((f) => norm(f) === norm(key)) || t.targets[i];
+            if (match) output.value = match;
+            else action.value = "remove";
+          }
+          row.append(label, action, output);
+          card.append(row);
+          const locked = t.locked[i];
+          if (locked) {
+            action.disabled = output.disabled = true;
+            action.title = "Required by profile";
+          }
+          return { action, output, locked };
+        });
+        if (fields.length)
+          card.append(
+            element(
+              "p",
+              "Requested fields: " +
+                fields.join(", ") +
+                ". Map any differently named columns above. Unmapped fields will be null.",
+            ),
+          );
+        const run = element("button", "Approve mapping and process"),
+          pause = element("button", "Pause"),
+          progress = element("output"),
+          preview = element("div");
+        run.className = "primary";
+        pause.disabled = true;
+        const match = element("button", "Process matching sheets");
+        const groupStatus = element("p");
+        card.append(run, match, pause, progress, groupStatus, preview);
+        card.mapping = () => {
+          if (records.length || run.disabled || card.querySelector(".alert:not(.precision)"))
+            return null;
+          return JSON.stringify([settings, analysis, fields, t.keys, t.locked,
+            controls.map(c => [c.action.value, c.output.value.trim()])]);
+        };
+        card.processSheet = () => run.onclick();
+        card.pauseSheet = () => { paused = true; };
+        card.finished = () => !!preview.querySelector(".approve");
+        let groupActive = null;
+        match.onclick = async () => {
+          if (groupActive) {
+            groupActive.cancel = true;
+            groupActive.sheet.pauseSheet();
+            match.textContent = "Pausing…";
+            return;
+          }
+          if (runningTable || busy) {
+            groupStatus.textContent = "Wait for current processing to finish.";
+            return;
+          }
+          const signature = card.mapping();
+          const sheets = [...el("reviews").querySelectorAll("article")].filter(
+            a => signature && a.mapping?.() === signature);
+          if (sheets.length < 2) {
+            groupStatus.textContent = "No other unprocessed sheet has the same profile, headers and mapping without a blocking warning.";
+            return;
+          }
+          if (!confirm("Approve this mapping for " + sheets.length +
+            " matching sheets across the queue? Check that the columns mean the same thing. Outputs still need review.")) return;
+          groupActive = {cancel:false, sheet:card};
+          match.textContent = "Pause group";
+          let count = 0;
+          try {
+            for (const sheet of sheets) {
+              if (groupActive.cancel || sheet.mapping() !== signature || !ready) break;
+              groupActive.sheet = sheet;
+              groupStatus.textContent = "Processing sheet " + (count + 1) + " of " + sheets.length;
+              await sheet.processSheet();
+              if (!sheet.finished()) break;
+              count++;
+            }
+          } finally {
+            groupStatus.textContent = count + " of " + sheets.length + " sheets processed. Review outputs before export.";
+            groupActive = null;
+            match.textContent = "Process matching sheets";
+            refreshApprovals();
+          }
+        };
+        el("reviews").hidden = false;
+        panel.append(card);
+        let paused = false,
+          records = [];
+        function reset() {
+          records = [];
+          issues.clear();
+          notices.replaceChildren();
+          preview.replaceChildren();
+          progress.textContent = "";
+          run.disabled = false;
+          run.textContent = "Approve mapping and process";
+        }
+        for (const c of controls) {
+          c.action.onchange = reset;
+          c.output.oninput = reset;
+        }
+        pause.onclick = () => {
+          paused = true;
+          progress.textContent = "Pausing after this batch";
+        };
+        run.onclick = async () => {
+          if (runningTable || busy) {
+            progress.textContent = "Finish or pause the active sheet or queue first.";
+            return;
+          }
+          const actions = controls.map((c) => c.action.value);
+          const names = controls
+            .filter((c) => c.action.value !== "remove")
+            .map((c) => c.output.value.trim());
+          if (
+            !names.length ||
+            names.some((n) => !n || (fields.length && !fields.includes(n))) ||
+            new Set(names).size !== names.length
+          ) {
+            progress.textContent =
+              "Select distinct output names from your requested fields.";
+            return;
+          }
+          runningTable = true;
+          updateQueueControls();
+          const size = actions.includes("review") ? 1 : 2000;
+          paused = false;
+          run.disabled = true;
+          pause.disabled = false;
+          for (const c of controls)
+            c.action.disabled = c.output.disabled = true;
+          try {
+            while (records.length < t.rows.length && !paused) {
+              const start = records.length;
+              const response = await api("batch", {
+                ...settings,
+                keys: t.keys,
+                analysis,
+                output_names: names,
+                actions,
+                rows: t.rows.slice(start, start + size),
+              });
+              for (const warning of response.warnings || [])
+                if (!issues.has(warning)) {
+                  issues.add(warning);
+                  warnings(notices, [warning]);
+                }
+              for (const row of response.rows) {
+                const entry = Object.fromEntries(
+                  names.map((n, i) => [n, row[i]]),
+                );
+                records.push(
+                  fields.length
+                    ? Object.fromEntries(
+                        fields.map((f) => [
+                          f,
+                          Object.hasOwn(entry, f) ? entry[f] : null,
+                        ]),
+                      )
+                    : entry,
+                );
+              }
+              progress.textContent =
+                records.length + " / " + t.rows.length + " processed";
+            }
+            if (records.length === t.rows.length) {
+              const index = element("input");
+              index.type = "number";
+              index.min = 1;
+              index.max = records.length;
+              index.value = 1;
+              const text = element("textarea");
+              text.readOnly = true;
+              index.oninput = () =>
+                (text.value = JSON.stringify(
+                  records[Number(index.value) - 1] ?? null,
+                  null,
+                  2,
+                ));
+              index.oninput();
+              preview.append("Inspect record ", index, text);
+              exportControls(preview, id, () => records);
+              refreshApprovals();
+            }
+          } catch (e) {
+            progress.textContent = e.message;
+          } finally {
+            runningTable = false;
+            updateQueueControls();
+            pause.disabled = true;
+            for (const c of controls)
+              c.action.disabled = c.output.disabled = c.locked;
+            if (records.length < t.rows.length) {
+              run.disabled = false;
+              run.textContent = "Resume / retry";
+            }
+          }
+        };
+      }
+
+      function review(r, name, id, fields, panel) {
+        const a = element("article");
+        a.append(element("h3", name));
+        a.dataset.format = panel.settings.format;
+        panel.manual = !!(r.ocr_pages?.length || r.review_ranges?.length || r.extraction_error);
+        warnings(a, r.warnings);
+        const p = element("div");
+        p.className = "panes";
+        const draft = element("textarea");
+        for (const [title, field, value] of [
+          ["Extracted original", element("textarea"), r.original],
+          ["Editable redacted text", draft, r.redacted_text],
+        ]) {
+          const label = element("label", title);
+          field.value = value;
+          field.readOnly = field !== draft;
+          label.append(field);
+          p.append(label);
+        }
+        a.append(p);
+
+        if (r.ocr_pages?.length)
+          a.append(
+            element(
+              "p",
+              "OCR used on pages " +
+                r.ocr_pages.join(", ") +
+                ". Verify names and numbers against the scan.",
+            ),
+          );
+        const gate = element("fieldset");
+        gate.style.cssText = "padding:0;border:0;margin:0;min-width:0";
+        if (r.review_ranges?.length) {
+          const notice = element("div");
+          notice.style.cssText =
+            "background:#fff4d6;padding:14px;margin:12px 0;border-radius:8px";
+          notice.append(
+            element("strong", "Manual check required"),
+            element(
+              "p",
+              "Qwen suggested text that could not be verified. Check these sections of the original and mask any missed details in the draft.",
+            ),
+          );
+          for (const range of r.review_ranges) {
+            const jump = element(
+              "button",
+              "Lines " +
+                range.first_line +
+                "–" +
+                range.last_line +
+                " · " +
+                range.count +
+                " unmatched",
+            );
+            jump.onclick = () => {
+              const original = p.querySelector("textarea");
+              const lines = original.value.split("\n");
+              const start =
+                lines.slice(0, range.first_line - 1).join("\n").length +
+                (range.first_line > 1 ? 1 : 0);
+              const end = lines.slice(0, range.last_line).join("\n").length;
+              original.focus();
+              original.setSelectionRange(start, start);
+              original.setSelectionRange(start, end, "backward");
+            };
+            notice.append(jump);
+          }
+          const ack = element("input"),
+            label = element("label");
+          ack.type = "checkbox";
+          gate.disabled = true;
+          ack.onchange = () => (gate.disabled = !ack.checked);
+          draft.addEventListener("input", () => {
+            ack.checked = false;
+            gate.disabled = true;
+          });
+          label.append(
+            ack,
+            " I checked the flagged sections and corrected the draft.",
+          );
+          notice.append(label);
+          a.append(notice);
+        }
+        a.append(gate);
+        if (!fields.length) {
+          draft.oninput = exportControls(
+            gate,
+            id,
+            () => [{ redacted_text: draft.value }],
+            draft,
+          );
+        } else {
+          const extract = element("button", "Extract fields from draft"),
+            output = element("div");
+          gate.append(extract, output);
+          draft.oninput = () => output.replaceChildren();
+          function renderRecord(result) {
+            const edit = element("textarea");
+            edit.value = JSON.stringify(result, null, 2);
+            output.replaceChildren(edit);
+            edit.oninput = exportControls(output, id, () => {
+              const value = JSON.parse(edit.value);
+              if (
+                !value ||
+                Object.keys(value).length !== fields.length ||
+                fields.some((f) => !Object.hasOwn(value, f))
+              )
+                throw Error("Restore the requested field names.");
+              return [value];
+            });
+          }
+          if (r.record) renderRecord(r.record);
+          else if (r.extraction_error) output.textContent = r.extraction_error;
+          extract.onclick = async () => {
+            const text = draft.value;
+            extract.disabled = true;
+            output.textContent = "Extracting…";
+            refreshApprovals();
+            try {
+              const result = await api("fields", {
+                text,
+                ...panel.settings,
+                with_warnings: true,
+              });
+              if (text === draft.value) {
+                renderRecord(result.record);
+                warnings(output, result.warnings);
+              }
+            } catch (e) {
+              output.textContent = e.message;
+            } finally {
+              extract.disabled = false;
+              refreshApprovals();
+            }
+          };
+        }
+        el("reviews").hidden = false;
+        panel.append(a);
+      }
+      const queue = new Map();
+      let page = 0,
+        paused = false,
+        selected = null,
+        runningTable = false;
+      const pageSize = 10;
+      function approved(item) {
+        const checks = item.panel.querySelectorAll("input.approve");
+        return (
+          item.state === "Review" &&
+          checks.length === item.sheets &&
+          [...checks].every((c) => c.checked && !c.matches(":disabled"))
+        );
+      }
+      function individual(item) {
+        if (item.hold || item.panel.manual || item.panel.querySelector(".alert:not(.precision)"))
+          return true;
+        const checks = item.panel.querySelectorAll("input.approve");
+        if (checks.length !== item.sheets || [...checks].some(c => c.matches(":disabled") || c.checked))
+          return true;
+        try {
+          return [...checks].some(c => !c.getRows().length);
+        } catch {
+          return true;
+        }
+      }
+      function pendingReview() {
+        return [...queue.values()].filter(i => i.state === "Review" && !approved(i));
+      }
+      el("nextIndividual").onclick = () => {
+        const list = pendingReview().filter(individual);
+        if (list.length) openReview(list[(list.indexOf(selected) + 1) % list.length]);
+      };
+      function batchReview() {
+        const dialog = el("batchReview");
+        const list = el("batchList");
+        const eligible = pendingReview().filter(i => !individual(i));
+        if (!eligible.length) {
+          if (dialog.open) dialog.close();
+          return;
+        }
+        list.replaceChildren();
+        const group = eligible.slice(0, 10);
+        el("batchTitle").textContent = "Review " + group.length + " of " + eligible.length + " files";
+        const entries = [];
+        for (const item of group) {
+          const card = element("article");
+          const label = element("label");
+          const include = element("input");
+          include.type = "checkbox";
+          include.checked = true;
+          label.append(include, item.path);
+          entries.push({item, include});
+          const inspect = element("button", "Inspect individually");
+          inspect.onclick = () => {
+            dialog.close();
+            openReview(item);
+          };
+          const head = element("div");
+          head.className = "line";
+          head.append(label, inspect);
+          card.append(head);
+          if (item.panel.querySelector(".precision")) warnings(card, [precisionWarning]);
+          let sheet = 0;
+          for (const check of item.panel.querySelectorAll(".approve")) {
+            const rows = check.getRows();
+            const count = Math.min(5, rows.length);
+            const preview = [];
+            for (let i = 0; i < count; i++) {
+              const n = count === 1 ? 0 : Math.round(i * (rows.length - 1) / (count - 1));
+              preview.push("Row " + (n + 1) + "  " + JSON.stringify(rows[n], null, 2));
+            }
+            card.append(element("strong", "Output " + (++sheet) + " · " + count + " of " +
+              rows.length.toLocaleString() + " rows shown"), element("pre", preview.join("\n\n")));
+          }
+          list.append(card);
+        }
+        el("acceptBatch").onclick = () => {
+          const chosen = entries.filter(e => e.include.checked);
+          if (chosen.some(e => individual(e.item) || approved(e.item))) {
+            batchReview();
+            return;
+          }
+          for (const {item, include} of entries) {
+            if (!include.checked) {
+              item.hold = true;
+              continue;
+            }
+            for (const c of item.panel.querySelectorAll("input.approve")) {
+              c.checked = true;
+              c.onchange();
+            }
+          }
+          refreshApprovals();
+          batchReview();
+        };
+        if (!dialog.open) dialog.showModal();
+        dialog.scrollTop = 0;
+      }
+      el("openBatch").onclick = batchReview;
+      el("batchReview").onclose = () => el("batchList").replaceChildren();
+      function state(item) {
+        return approved(item) ? "Approved" : item.state;
+      }
+      function updateQueueControls() {
+        const entries = [...queue.values()];
+        const waiting = entries.filter(
+          (item) => item.state === "Queued",
+        ).length;
+        el("process").disabled = busy || runningTable || !ready || !waiting;
+        el("process").textContent = busy
+          ? "Processing…"
+          : (paused ? "Resume" : "Prepare") +
+            (waiting ? " · " + waiting : " queue");
+        el("pauseQueue").disabled = !busy || paused;
+        el("clear").disabled = busy || runningTable || !queue.size;
+        el("retry").hidden = !entries.some((i) => i.state === "Failed");
+        el("retry").disabled = busy || runningTable;
+        for (const id of ["pickFolder", "pickFiles", "folder", "files"])
+          el(id).disabled = busy;
+        el("preferences").disabled = busy;
+        el("useLaw").disabled = busy || runningTable;
+      }
+      function display() {
+        const all = [...queue.values()];
+        const failed = all.filter((i) => i.state === "Failed").length;
+        const complete = all.filter((i) => i.state === "Review").length;
+        const approvedCount = all.filter(approved).length;
+        syncWorkspace(all, complete, approvedCount);
+        const mb = all.reduce((n, i) => n + i.file.size, 0) / 1e6;
+        el("totals").textContent = all.length
+          ? all.length +
+            (all.length === 1 ? " file · " : " files · ") +
+            (mb < 1 ? Math.ceil(mb * 1000) + " KB" : mb.toFixed(1) + " MB")
+          : "";
+        el("meter").hidden = el("list").hidden = !all.length;
+        el("meter").max = all.length || 1;
+        el("meter").value = complete + failed;
+        const current = all.find((i) => i.state === "Processing");
+        el("progress").textContent = all.length
+          ? [
+              !ready && !busy ? "Start the model to process files" : "",
+              current ? "Processing " + current.path : paused ? "Paused" : "",
+              complete - approvedCount + " for review",
+              approvedCount + " approved",
+              failed + " failed",
+            ]
+              .filter(Boolean)
+              .join(" · ")
+          : "";
+        const visible = all.filter(
+          (i) =>
+            i.path.toLowerCase().includes(el("search").value.toLowerCase()) &&
+            (!el("filter").value || state(i) === el("filter").value),
+        );
+        page = Math.max(
+          0,
+          Math.min(page, Math.ceil(visible.length / pageSize) - 1),
+        );
+        el("items").replaceChildren();
+        if (!visible.length)
+          el("items").append(element("p", "No matching files."));
+        for (const item of visible.slice(
+          page * pageSize,
+          (page + 1) * pageSize,
+        )) {
+          const row = element("div");
+          row.className = "queueRow";
+          const path = element("div", item.path);
+          if (item.error)
+            path.append(element("br"), element("small", item.error));
+          const badge = element("span", state(item));
+          badge.className = "badge " + state(item);
+          const action = element(
+            "button",
+            item.state === "Review"
+              ? "Open"
+              : item.state === "Failed"
+                ? "Requeue"
+                : "Remove",
+          );
+          action.disabled = item.state !== "Review" && (busy || runningTable);
+          action.onclick = () => {
+            if (item.state === "Review") {
+              openReview(item);
+            } else {
+              if (item.state === "Failed") {
+                item.state = "Queued";
+                item.error = "";
+              } else queue.delete(item.id);
+              display();
+            }
+          };
+          const size = element(
+            "small",
+            item.file.size >= 1e6
+              ? (item.file.size / 1e6).toFixed(1) + " MB"
+              : Math.ceil(item.file.size / 1000) + " KB",
+          );
+          size.className = "size";
+          row.append(path, size, badge, action);
+          el("items").append(row);
+        }
+        el("pages").hidden = visible.length <= pageSize;
+        el("prev").disabled = !page;
+        el("next").disabled = (page + 1) * pageSize >= visible.length;
+        el("position").textContent =
+          "Page " + (page + 1) + " of " + Math.ceil(visible.length / pageSize);
+        el("combined").hidden = !approvedCount;
+        el("approvedCount").textContent =
+          approvedCount +
+          (approvedCount === 1 ? " approved file" : " approved files") +
+          " · " + (all.length - approvedCount) + " excluded · " + failed + " failed";
+        updateQueueControls();
+      }
+      function addFiles(files) {
+        if (busy) return;
+        let added = 0,
+          duplicates = 0,
+          ignored = 0,
+          oversize = 0;
+        for (const file of files) {
+          const path = file.webkitRelativePath || file.name;
+          if (
+            !/\.(pdf|xlsx|csv|json|txt)$/i.test(path) ||
+            file.name.startsWith("~$") ||
+            path.split("/").some((s) => s.startsWith("."))
+          ) {
+            ignored++;
+            continue;
+          }
+          if (file.size > (/\.(pdf|txt)$/i.test(path) ? 10000000 : 64000000)) {
+            oversize++;
+            continue;
+          }
+          const id = JSON.stringify([path, file.size, file.lastModified]);
+          if (queue.has(id)) {
+            duplicates++;
+            continue;
+          }
+          const panel = element("div");
+          panel.hidden = true;
+          queue.set(id, { id, file, path, state: "Queued", panel });
+          added++;
+        }
+        el("notice").textContent = [
+          added + " added",
+          duplicates ? duplicates + " duplicates" : "",
+          ignored ? ignored + " unsupported or hidden" : "",
+          oversize ? oversize + " over size limit" : "",
+        ]
+          .filter(Boolean)
+          .join(" · ");
+        display();
+      }
+      for (const [button, id] of [
+        ["pickFiles", "files"],
+        ["pickFolder", "folder"],
+      ]) {
+        el(button).onclick = () => el(id).click();
+        el(id).onchange = () => {
+          addFiles(el(id).files);
+          el(id).value = "";
+        };
+      }
+      el("drop").ondragover = (e) => {
+        e.preventDefault();
+        el("drop").classList.add("hover");
+      };
+      el("drop").ondragleave = () => el("drop").classList.remove("hover");
+      el("drop").ondrop = (e) => {
+        e.preventDefault();
+        el("drop").classList.remove("hover");
+        if (
+          [...e.dataTransfer.items].some(
+            (i) => i.webkitGetAsEntry?.()?.isDirectory,
+          )
+        ) {
+          el("notice").textContent =
+            "Use Choose folder to include all subfolders.";
+          return;
+        }
+        addFiles(e.dataTransfer.files);
+      };
+      el("search").oninput = el("filter").onchange = () => {
+        page = 0;
+        display();
+      };
+      el("prev").onclick = () => {
+        page--;
+        display();
+      };
+      el("next").onclick = () => {
+        page++;
+        display();
+      };
+      el("pauseQueue").onclick = () => {
+        paused = true;
+        el("progress").textContent = "Pausing after this file…";
+        updateQueueControls();
+      };
+      el("retry").onclick = () => {
+        for (const i of queue.values())
+          if (i.state === "Failed") {
+            i.state = "Queued";
+            i.error = "";
+          }
+        display();
+        if (ready) el("process").click();
+      };
+      el("clear").onclick = () => {
+        if (
+          [...queue.values()].some((i) => i.state === "Review") &&
+          !confirm("Clear queued files and unsaved reviews?")
+        )
+          return;
+        for (const i of queue.values()) i.panel.remove();
+        queue.clear();
+        paused = false;
+        selected = null;
+        el("search").value = el("filter").value = el("notice").textContent = "";
+        el("reviews").hidden = true;
+        display();
+      };
+
+      function combinedRows() {
+        const rows = [];
+        for (const item of queue.values()) {
+          if (!approved(item)) continue;
+          for (const check of item.panel.querySelectorAll("input.approve")) {
+            for (const row of check.getRows()) rows.push(row);
+          }
+        }
+        if (!rows.length) throw Error("Approve at least one complete file.");
+        return rows;
+      }
+      const resetCombined = exportControls(
+        el("bulkControls"),
+        "batch",
+        combinedRows,
+      );
+      function refreshApprovals() {
+        resetCombined();
+        display();
+      }
+      el("reviews").addEventListener("input", () =>
+        queueMicrotask(refreshApprovals),
+      );
+      el("reviews").addEventListener("change", () =>
+        queueMicrotask(refreshApprovals),
+      );
+      el("process").onclick = async () => {
+        const instructions = el("instructions").value.trim();
+        const fields = el("schema")
+          .value.split(",")
+          .map((s) => s.trim())
+          .filter(Boolean);
+        if (fields.length > 20 || new Set(fields).size !== fields.length) {
+          el("notice").textContent = "Use up to 20 unique output fields.";
+          return;
+        }
+        const analysis = el("analysis").checked && !fields.length;
+        const settings = policyInput();
+        try {
+          await api("preferences", settings);
+        } catch (error) {
+          el("notice").textContent = error.message;
+          return;
+        }
+        busy = true;
+        paused = false;
+        try {
+          for (const item of queue.values()) {
+            if (closed || paused || !ready) break;
+            if (item.state !== "Queued") continue;
+            item.state = "Processing";
+            display();
+            const file = item.file;
+            try {
+              const table = /\.(csv|json|xlsx)$/i.test(file.name);
+              const data = await new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.onload = () => resolve(reader.result.split(",")[1]);
+                reader.onerror = () => reject(Error("Read failed"));
+                reader.readAsDataURL(file);
+              });
+              const r = await api(table ? "prepare" : "review", {
+                ...settings,
+                name: file.name,
+                analysis,
+                fields,
+                data,
+                include_original: true,
+              });
+              if (closed) return;
+              item.panel.settings = settings;
+              item.sheets = table ? r.tables.length : 1;
+              if (table)
+                r.tables.forEach((t, i) =>
+                  tableReview(
+                    t,
+                    item.path +
+                      (r.tables.length > 1 ? " · Sheet " + (i + 1) : ""),
+                    ++batch,
+                    instructions,
+                    r.fields || fields,
+                    analysis,
+                    item.panel,
+                  ),
+                );
+              else
+                review(r, item.path, ++batch, r.fields || fields, item.panel);
+              item.state = "Review";
+              el("reviews").append(item.panel);
+              if (!selected) {
+                selected = item;
+                item.panel.hidden = false;
+                el("reviews").hidden = false;
+              }
+            } catch (e) {
+              item.panel.replaceChildren();
+              item.error = e.message;
+              item.state = "Failed";
+            }
+          }
+        } finally {
+          busy = false;
+          if (!closed) display();
+        }
+      };
+      display();
+      poll();
+      setInterval(poll, 1800);
+    </script>
+  </body>
+</html>

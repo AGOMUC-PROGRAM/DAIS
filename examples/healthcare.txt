@@ -1,0 +1,6 @@
+Patient name: Asha Demo
+Phone: 9876543210
+Email: asha@example.invalid
+Patient ID: DEMO-A
+Diagnosis: Asthma
+Treatment: Inhaler
